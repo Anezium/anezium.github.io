@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECTS, ALSO_ON_GITHUB } from '../data/projects';
+---
+
+<BaseLayout title="Projects — Anezium" active="projects">
+  <section>
+    <div class="sec-head has-filters" style="margin-top: 22px;">
+      <h1 class="sec-title"><span class="sec-num">ALL /</span> <span>All projects</span></h1>
+      <div class="filters" id="allFilters">
+        <button type="button" class="active" data-f="all">All</button>
+        <button type="button" data-f="vita">PS Vita</button>
+        <button type="button" data-f="rokid">Rokid AR</button>
+        <button type="button" data-f="reverse">Reverse</button>
+      </div>
+    </div>
+
+    <div class="proj-list" id="allProjects">
+      {PROJECTS.map((p, i) => (
+        <a class="proj-row" data-cat={p.cat} href={p.url} target="_blank" rel="noreferrer">
+          <span class="proj-idx">{String(i + 1).padStart(2, '0')}</span>
+          <div class="proj-body">
+            <div class="proj-name">{p.name}</div>
+            <div class="proj-desc">{p.desc}</div>
+          </div>
+          <div class="proj-right">
+            <span class="proj-spec">{p.spec}</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="also-line">
+      <strong style="color: var(--ink); margin-right: 8px;">Also on GitHub:</strong>
+      {ALSO_ON_GITHUB.map((item) => (
+        <a href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const filterBox = document.getElementById('allFilters');
+    const projRows = Array.from(document.querySelectorAll('#allProjects .proj-row'));
+    filterBox?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-f]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const cat = btn.dataset.f || 'all';
+      filterBox.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+      let idx = 1;
+      projRows.forEach((row) => {
+        const el = row as HTMLElement;
+        const show = cat === 'all' || el.dataset.cat === cat;
+        el.hidden = !show;
+        if (show) {
+          const idxEl = el.querySelector('.proj-idx');
+          if (idxEl) idxEl.textContent = String(idx++).padStart(2, '0');
+        }
+      });
+    });
+  </script>
+</BaseLayout>

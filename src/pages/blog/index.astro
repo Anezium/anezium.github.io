@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout title="Blog — Anezium" active="blog">
+  <section>
+    <div class="sec-head has-filters" style="margin-top: 22px;">
+      <h1 class="sec-title"><span class="sec-num">LOG /</span> <span>Blog &amp; devlogs</span></h1>
+      <div class="filters" id="blogFilters">
+        <button type="button" class="active" data-bf="all">All</button>
+        <button type="button" data-bf="psvita">PS Vita</button>
+        <button type="button" data-bf="rokid">Rokid</button>
+        <button type="button" data-bf="reverse">Reverse</button>
+      </div>
+    </div>
+
+    <div class="post-list" id="allPosts">
+      {posts.map((post) => (
+        <a class="post-row" data-cat={post.data.category} href={`/blog/${post.id}/`}>
+          <span class="post-date">{post.data.date}</span>
+          <span class="post-title">{post.data.title}</span>
+          <span class="post-arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const filterBox = document.getElementById('blogFilters');
+    const postRows = Array.from(document.querySelectorAll('#allPosts .post-row'));
+    filterBox?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-bf]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const cat = btn.dataset.bf || 'all';
+      filterBox.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+      postRows.forEach((row) => {
+        const el = row as HTMLElement;
+        el.hidden = !(cat === 'all' || el.dataset.cat === cat);
+      });
+    });
+  </script>
+</BaseLayout>

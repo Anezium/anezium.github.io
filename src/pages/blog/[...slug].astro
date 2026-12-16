@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) =>
+    b.data.date.localeCompare(a.data.date)
+  );
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      nextPost: posts[(idx + 1) % posts.length],
+    },
+  }));
+}
+
+const { post, nextPost } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} — Anezium`} description={post.data.excerpt} active="blog">
+  <article class="reader">
+    <a class="reader-back" href="/blog/">← Back to blog</a>
+    <div class="reader-meta">{post.data.date} · {post.data.readTime}</div>
+    <h1>{post.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+    {nextPost && nextPost.id !== post.id && (
+      <div class="reader-next">
+        <span style="font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em;">Next post</span>
+        <a class="u-link pri" href={`/blog/${nextPost.id}/`}>{nextPost.data.title} →</a>
+      </div>
+    )}
+  </article>
+</BaseLayout>

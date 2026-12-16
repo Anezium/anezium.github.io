@@ -1,0 +1,75 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: 'home' | 'projects' | 'blog' | 'about' | 'none';
+}
+
+const {
+  title = `${SITE.title} — ${SITE.domain}`,
+  description = SITE.description,
+  active = 'none',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080e" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.domain} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/global.css" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="site">
+      <div class="atmo" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <header class="topbar">
+          <a class="brand" href="/" aria-label="Anezium Home">
+            <span class="brand-main">ANEZIUM</span>
+            <span class="brand-tld">.me</span>
+          </a>
+
+          <nav class="nav" aria-label="Main navigation">
+            <a href="/" data-home aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+            <a href="/projects/" aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
+            <a href="/blog/" aria-current={active === 'blog' ? 'page' : undefined}>Blog</a>
+            <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>About</a>
+          </nav>
+
+          <a class="gh-top" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </header>
+
+        <main>
+          <slot />
+        </main>
+
+        <div class="footer-wrap">
+          <footer class="footer">
+            <div>© {new Date().getFullYear()} {SITE.title} · {SITE.domain}</div>
+            <div class="footer-links">
+              <a href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={SITE.kofiUrl} target="_blank" rel="noreferrer">Ko-fi</a>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
