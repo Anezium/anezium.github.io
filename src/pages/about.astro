@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title="About — Anezium" active="about">
+  <section>
+    <div class="sec-head" style="margin-top: 22px;">
+      <h1 class="sec-title"><span class="sec-num">ME /</span> <span>About</span></h1>
+    </div>
+
+    <p class="hero-bio" style="max-width: 60ch;">
+      I’m Anezium, a dev from France. I like messing with locked hardware: porting old PC games to the PS Vita, making open-source apps for Rokid AR glasses, and building small fixes when Windows or a firmware annoys me.
+    </p>
+
+    <div class="labo-grid">
+      <div class="labo-col">
+        <h3>My setup</h3>
+        <ul class="labo-list">
+          <li><strong>PS Vita OLED</strong><span>Native GXM ports</span></li>
+          <li><strong>Rokid Glasses RV101</strong><span>Nexus 2.0 &amp; RokidBrew</span></li>
+          <li><strong>R08 smart ring</strong><span>Bluetooth controller</span></li>
+          <li><strong>PC · RX 9070 XT</strong><span>Local LLMs &amp; dev</span></li>
+          <li><strong>Galaxy A23 5G</strong><span>LineageOS 22.2 + Magisk</span></li>
+        </ul>
+      </div>
+
+      <div class="labo-col">
+        <h3>Stuff I like</h3>
+        <ul class="labo-list">
+          <li><strong>Games</strong><span>Alice · Fatal Frame · Mirror’s Edge</span></li>
+          <li><strong>Anime &amp; edits</strong><span>Kagerou Project · Belle · Hyouka</span></li>
+          <li><strong>Music</strong><span>Last.fm · YT Music · Rokid Lyrics</span></li>
+          <li>
+            <strong>Support</strong>
+            <span>
+              <a href={SITE.kofiUrl} target="_blank" rel="noreferrer" style="color: var(--crimson-soft);">
+                ko-fi.com/anezium ↗
+              </a>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { PROJECTS } from '../data/projects';
+
+const homeProjects = PROJECTS.filter((p) => p.home);
+const allPosts = (await getCollection('blog')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+const [latestPost, ...otherPosts] = allPosts;
+const recentPosts = otherPosts.slice(0, 2);
+---
+
+<BaseLayout active="home">
+  <section class="hero" id="hero">
+    <div class="wm wm-fill" id="wmFill" data-text="ANEZIUM" aria-hidden="true">ANEZIUM</div>
+    <div class="wm wm-outline" aria-hidden="true">ANEZIUM</div>
+
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="kicker">
+          <span class="kicker-jp">アネジウム</span>
+          <span>·</span>
+          <span>Indie Dev · Hardware Tinkerer</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Making <span class="accent-b">hardware</span> do things it was <span class="accent-r">never meant</span> to do.
+        </h1>
+
+        <p class="hero-bio">
+          Hey, I’m Anezium. I make native PS Vita game ports, open-source apps for Rokid AR glasses, and small hardware tools. I post my code and devlogs here.
+        </p>
+
+        <div class="hero-links">
+          <a class="u-link pri" href="/blog/">Read the blog →</a>
+          <a class="u-link" href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="u-link" href={SITE.kofiUrl} target="_blank" rel="noreferrer">Ko-fi ↗</a>
+          <a class="u-link" href={SITE.rokidBrewUrl} target="_blank" rel="noreferrer">RokidBrew ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <div class="portrait-box">
+            <img src="/assets/shintaro-anim.webp" alt="Anezium" width="200" height="200" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <div class="status-left">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="status-lbl">Working on</span>
+      <strong>{SITE.workingOn}</strong>
+    </div>
+    <div class="status-stats">
+      <span><strong>{SITE.reposCount}</strong> repos</span>
+      <span><strong>{SITE.starsCount}</strong> ★</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head has-filters">
+      <h2 class="sec-title"><span class="sec-num">01 /</span> <span>Projects</span></h2>
+      <div class="filters" id="homeFilters">
+        <button type="button" class="active" data-f="all">All</button>
+        <button type="button" data-f="vita">PS Vita</button>
+        <button type="button" data-f="rokid">Rokid AR</button>
+        <button type="button" data-f="reverse">Reverse</button>
+      </div>
+    </div>
+
+    <div class="proj-list" id="homeProjects">
+      {homeProjects.map((p, i) => (
+        <a class="proj-row" data-cat={p.cat} href={p.url} target="_blank" rel="noreferrer">
+          <span class="proj-idx">{String(i + 1).padStart(2, '0')}</span>
+          <div class="proj-body">
+            <div class="proj-name">{p.name}</div>
+            <div class="proj-desc">{p.desc}</div>
+          </div>
+          <div class="proj-right">
+            <span class="proj-spec">{p.spec}</span>
+            <span class="proj-arrow">↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="more-row">
+      <a class="u-link" href="/projects/">All projects →</a>
+    </div>
+  </section>
+
+  {latestPost && (
+    <section>
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">02 /</span> <span>Blog &amp; devlogs</span></h2>
+        <a class="u-link" href="/blog/">All posts →</a>
+      </div>
+
+      <a class="belle-feature" href={`/blog/${latestPost.id}/`}>
+        <img class="belle-bg" src="/assets/belle-anim.webp" alt="" loading="lazy" />
+        <div class="belle-scrim" aria-hidden="true"></div>
+        <div class="belle-content">
+          <div class="belle-kicker">
+            <strong>Latest post</strong>
+            <span>· {latestPost.data.date} · {latestPost.data.readTime}</span>
+          </div>
+          <div class="belle-title">{latestPost.data.title}</div>
+          <div class="belle-foot">
+            <span class="belle-excerpt">{latestPost.data.excerpt}</span>
+            <span class="belle-cta">Read post →</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="post-list">
+        {recentPosts.map((post) => (
+          <a class="post-row" href={`/blog/${post.id}/`}>
+            <span class="post-date">{post.data.date}</span>
+            <span class="post-title">{post.data.title}</span>
+            <span class="post-arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <script>
+    const hero = document.getElementById('hero');
+    const wmFill = document.getElementById('wmFill');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const triggerGlitch = () => {
+      if (!hero || reducedMotion.matches || document.visibilityState !== 'visible') return;
+      hero.classList.remove('glitch-now');
+      void hero.offsetWidth;
+      hero.classList.add('glitch-now');
+      window.setTimeout(() => hero.classList.remove('glitch-now'), 460);
+    };
+
+    window.setTimeout(triggerGlitch, 220);
+    window.setInterval(triggerGlitch, 6000);
+    wmFill?.addEventListener('click', triggerGlitch);
+
+    const filterBox = document.getElementById('homeFilters');
+    const projRows = Array.from(document.querySelectorAll('#homeProjects .proj-row'));
+    filterBox?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button[data-f]') as HTMLButtonElement | null;
+      if (!btn) return;
+      const cat = btn.dataset.f || 'all';
+      filterBox.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+      let idx = 1;
+      projRows.forEach((row) => {
+        const el = row as HTMLElement;
+        const show = cat === 'all' || el.dataset.cat === cat;
+        el.hidden = !show;
+        if (show) {
+          const idxEl = el.querySelector('.proj-idx');
+          if (idxEl) idxEl.textContent = String(idx++).padStart(2, '0');
+        }
+      });
+    });
+  </script>
+</BaseLayout>
