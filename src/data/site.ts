@@ -3,7 +3,7 @@ export const SITE = {
   domain: 'anezium.me',
   description:
     'Native PS Vita game ports, open-source apps for Rokid AR glasses, and hardware tinkering by Anezium.',
-  workingOn: "Mirror’s Edge PS Vita",
+  workingOn: "Fatal Frame · Mirror’s Edge · Alice: Madness Returns (PS Vita)",
   reposCount: 51,
   starsCount: '390+',
   githubUrl: 'https://github.com/Anezium',

@@ -30,8 +30,8 @@ export const PROJECTS: Project[] = [
     name: 'Fatal Frame (MikuPan)',
     url: 'https://github.com/Anezium/MikuPan-PSVita',
     cat: 'vita',
-    spec: 'C++ · 55 FPS · Native',
-    desc: 'Native PS Vita port of Fatal Frame based on Himuro. Runs up to 55 FPS at 960×544 on real hardware.',
+    spec: 'C++ · WIP · 55 FPS',
+    desc: 'Work in progress: native PS Vita port of Fatal Frame based on Himuro. Runs up to 55 FPS at 960×544 on real hardware.',
     home: true,
   },
   {
@@ -63,6 +63,13 @@ export const PROJECTS: Project[] = [
     cat: 'vita',
     spec: 'WIP · UE3',
     desc: "Work in progress: porting Mirror’s Edge (UE3) to the PS Vita.",
+  },
+  {
+    name: 'Alice: Madness Returns — PS Vita',
+    url: 'https://github.com/Anezium',
+    cat: 'vita',
+    spec: 'WIP · UE3',
+    desc: 'Work in progress: porting Alice: Madness Returns (UE3) to the PS Vita.',
   },
   {
     name: 'PSVitaAlive',
