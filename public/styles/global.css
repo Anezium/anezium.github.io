@@ -1009,6 +1009,31 @@ img { display: block; }
   overflow-x: auto;
 }
 
+.prose img {
+  width: 100%;
+  height: auto;
+  margin: 22px 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #04050a;
+}
+
+.prose figure {
+  margin: 22px 0;
+}
+
+.prose figure img {
+  margin: 0;
+}
+
+.prose figcaption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
 .reader-next {
   margin-top: 26px;
   padding-top: 14px;
